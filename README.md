@@ -1,3 +1,50 @@
+# Hyper VibeKanban — 同时跑 4 个以上写码代理且互不抢分支
+
+60 秒内在本机看板同时开 4 个以上 Claude Code 与 Codex 任务，各占独立工作区，互不抢分支；在手机上批准提示、查看改动，或把卡住的任务改个方向。
+
+桥接尖刀：`hyper-vibekanban`
+
+## 90 秒快速体验
+
+先登录你已经在用的 Claude Code 或 Codex，再执行：
+
+```bash
+git clone https://github.com/magele758/hyper-vibekanban.git
+cd hyper-vibekanban
+npx hyper-vibekanban
+```
+
+`npx hyper-vibekanban` 会拉起本机服务并打开浏览器。需要 Node.js 20 或以上。改源码热重载见文末 Development。
+
+## 诚实对比（/vs）
+
+| 维度 | 本项目 | 常见替代方案 / 旧工作流 |
+| --- | --- | --- |
+| 多代理并行 | 看板给每个任务独立工作区，避免分支互相覆盖 | 6 个 tmux 窗格加手工 git worktree，容易抢同一分支 |
+| 手机上处理卡住的任务 | 自建远程后可在手机批准提示、看改动、改方向 | 用 Termius 盯着很小的 SSH 终端，能看但很难审批 |
+| 零界面、已经住在终端里 | 仍然更重：要装看板和浏览器 | 纯 tmux 加手工 worktree 更合适，少一层界面 |
+| 只跑一个代理 | 看板是多余的一层 | 一个终端里直接跑 Claude Code 或 Codex 更快 |
+
+## 不适用边界（When Not to Use）
+
+- 不适合只跑一个写码代理、不想多开一个看板的人。
+- 不适合没有本机 Claude Code、Codex 或其他受支持代理登录、指望看板代替模型账号的人。
+- 不适合必须使用官方托管配对、不想自己保管 Remote 数据的团队。手机审批不是独立的应用商店客户端。
+- 不适合要在 90 秒内改 Rust 源码并热重载的人。那条路径要 Rust、pnpm 和较长编译，见文末 Development。
+- Limitations: 手机批准依赖你已经配好的自建远程或本机浏览器，地铁上打不开未配对的电脑。
+
+## 实机演示与验证
+
+仓库内实机截图：
+
+![看板](packages/public/screenshots/hyper-board.png)
+
+![手机看板](packages/public/screenshots/hyper-mobile-board.png)
+
+60 秒体验：执行上面的 `npx hyper-vibekanban`，浏览器打开后应看到看板。再跑 `npx hyper-vibekanban --help` 可确认本机命令入口。
+
+---
+
 <p align="center">
   <a href="https://github.com/magele758/hyper-vibekanban">
     <picture>
